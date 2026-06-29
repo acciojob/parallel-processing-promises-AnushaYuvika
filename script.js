@@ -10,34 +10,25 @@ const images = [
 ];
 
 function downloadImage(url) {
-
   return new Promise((resolve, reject) => {
-
     const img = new Image();
-
     img.onload = () => resolve(img);
-
     img.onerror = () => reject("Image failed");
-
     img.src = url;
-
   });
 
 }
 
 btn.addEventListener("click", () => {
-
   output.innerHTML = "";
   error.textContent = "";
-
   loading.textContent = "Loading...";
-
+	
   Promise.all(
     images.map(image => downloadImage(image.url))
   )
 
   .then((imgs) => {
-
     imgs.forEach(img => {
       output.appendChild(img);
     });
@@ -45,15 +36,10 @@ btn.addEventListener("click", () => {
   })
 
   .catch((err) => {
-
     error.textContent = err;
-
   })
 
   .finally(() => {
-
     loading.textContent = "";
-
   });
-
 });
