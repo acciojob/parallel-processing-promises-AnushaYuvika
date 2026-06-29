@@ -31,6 +31,20 @@ function downloadImage(url){
     });
 
 }
-Promise.all(
-    images.map((image) => downloadImage(image.url))
-)
+btn.addEventListener("click", () => {
+
+    Promise.all(
+        images.map(image => downloadImage(image.url))
+    )
+    .then((imgs) => {
+
+        imgs.forEach((img) => {
+            output.appendChild(img);
+        });
+
+    })
+    .catch((err) => {
+        console.log(err);
+    });
+
+});
